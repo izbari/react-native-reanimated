@@ -184,10 +184,10 @@ describe('withTiming', () => {
         ...config,
       }) as unknown as TimingAnimation;
       animation.onStart(animation, 0, START, null);
-      return [0, 150, 300].map((runtime) => {
-        animation.onFrame(animation, START + runtime);
-        return animation.current;
-      });
+      return [0, 150, 300].map((runtime) => [
+        animation.onFrame(animation, START + runtime),
+        animation.current,
+      ]);
     }
 
     test.each(['duration', 'easing'] as const)(

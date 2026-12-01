@@ -1,1 +1,1 @@
-Treat an `undefined` value in a `withTiming` or `withDecay` config, or an `undefined` handler passed to `useHandler` or `useAnimatedScrollHandler`, as unset, and report an inverted spring `clamp` that has a `0` bound.
+Treat an `undefined` value in a `withTiming` or `withDecay` config, or an `undefined` handler passed to `useHandler` or `useAnimatedScrollHandler`, as unset, and warn about and skip a spring whose inverted `clamp` has a `0` bound.

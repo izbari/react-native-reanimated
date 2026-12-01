@@ -38,10 +38,10 @@ describe('withDecay', () => {
         withUndefined: {
           velocity: 1_000,
           rubberBandEffect: true,
-          clamp: [0, 100],
+          clamp: [0, 10],
           rubberBandFactor: undefined,
         },
-        without: { velocity: 1_000, rubberBandEffect: true, clamp: [0, 100] },
+        without: { velocity: 1_000, rubberBandEffect: true, clamp: [0, 10] },
       },
     ])('leaves the default $name in place', ({ withUndefined, without }) => {
       expect(framesOf(withUndefined)).toEqual(framesOf(without));
