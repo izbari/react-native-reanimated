@@ -8,13 +8,13 @@ import {
 import { silenceHMRWarnings } from '../bundleMode/metroOverrides';
 import { forwardModuleUpdatesToWorkletRuntimes } from '../bundleMode/moduleUpdates';
 import { registerReportFatalRemoteError } from '../debug/errors';
-import { bundleValueUnpacker } from '../memory/bundleUnpacker';
 import { installCustomSerializableUnpacker } from '../memory/customSerializableUnpacker';
 import { installRemoteFunctionUnpacker } from '../memory/remoteFunctionUnpacker';
 import { makeShareableCloneOnUIRecursive } from '../memory/serializable';
 import { installShareableGuestUnpacker } from '../memory/shareableGuestUnpacker';
 import { installShareableHostUnpacker } from '../memory/shareableHostUnpacker';
 import { installSynchronizableUnpacker } from '../memory/synchronizableUnpacker';
+import { workletValueUnpacker } from '../memory/workletUnpacker';
 import { installNetworking } from '../networking/install';
 import { setupQueueMicrotask } from '../runLoop/common/queueMicrotaskPolyfill';
 import { setupSetImmediate } from '../runLoop/common/setImmediatePolyfill';
@@ -129,7 +129,7 @@ export function init() {
 
 /** A function that should be run on any kind of runtime. */
 function initializeRuntime() {
-  globalThis.__valueUnpacker = bundleValueUnpacker as ValueUnpacker;
+  globalThis.__valueUnpacker = workletValueUnpacker as ValueUnpacker;
   installSynchronizableUnpacker();
   installCustomSerializableUnpacker();
   installShareableHostUnpacker();
