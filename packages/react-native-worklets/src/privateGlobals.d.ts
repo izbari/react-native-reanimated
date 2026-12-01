@@ -6,13 +6,11 @@ import type { LazyBundleRegistrar } from './bundleMode/lazyBundles';
 import type { reportFatalRemoteError } from './debug/errors';
 import type { CustomSerializableUnpacker } from './memory/customSerializableUnpacker';
 import type { RemoteFunctionUnpacker } from './memory/remoteFunctionUnpacker';
+import type { createSerializable } from './memory/serializable';
 import type { ShareableGuestUnpacker } from './memory/shareableGuestUnpacker';
 import type { ShareableHostUnpacker } from './memory/shareableHostUnpacker';
 import type { SynchronizableUnpacker } from './memory/synchronizableUnpacker';
-import type {
-  CustomSerializationRegistry,
-  FlatSerializableRef,
-} from './memory/types';
+import type { CustomSerializationRegistry } from './memory/types';
 import type { Queue } from './runLoop/workletRuntime/taskQueue';
 import type { ValueUnpacker } from './types';
 import type { WorkletsModuleProxy } from './WorkletsModule/workletsModuleProxy';
@@ -45,7 +43,7 @@ declare global {
   var __workletsLazyBundleRegistrar: LazyBundleRegistrar | undefined;
   var _WORKLETS_VERSION_CPP: string | undefined;
   var _WORKLETS_VERSION_JS: string | undefined;
-  var __serializer: <TValue>(value: TValue) => FlatSerializableRef<TValue>;
+  var __serializer: typeof createSerializable;
   /** Available on runtimes with the Hermes microtask queue enabled. */
   var __drainMicrotasks: () => void;
   /**

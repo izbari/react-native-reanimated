@@ -724,27 +724,22 @@ jsi::Object JSIWorkletsModuleProxy::toOptimizedObject(jsi::Runtime &rt) const {
         return serializedResult->toJSValue(rt);
       });
 
-  jsi_utils::addMethod<8>(
+  jsi_utils::addMethod<7>(
       rt,
       obj,
       "createWorkletRuntime",
-      [sourceProxy = shared_from_this()](jsi::Runtime &rt, const jsi::Value &, const jsi::Value(&args)[8]) {
+      [sourceProxy = shared_from_this()](jsi::Runtime &rt, const jsi::Value &, const jsi::Value(&args)[7]) {
         const auto name = at<0>(args).getString(rt).utf8(rt);
         auto serializableInitializer = extractSerializableOrThrow<SerializableWorklet>(
             rt, at<1>(args), "[Worklets] Initializer must be a worklet.");
-        const auto useDefaultQueue = at<2>(args).getBool();
+        const auto &queue = at<2>(args);
+        const auto asyncQueue =
+            queue.isString() ? std::make_shared<AsyncQueueImpl>(name + "_queue") : extractAsyncQueue(rt, queue);
 
-        std::shared_ptr<AsyncQueue> asyncQueue;
-        if (useDefaultQueue) {
-          asyncQueue = std::make_shared<AsyncQueueImpl>(name + "_queue");
-        } else {
-          asyncQueue = extractAsyncQueue(rt, at<3>(args));
-        }
-
-        const auto enableEventLoop = at<4>(args).getBool();
-        const auto enableLocking = at<5>(args).getBool();
-        const auto enableNetworking = at<6>(args).getBool();
-        const auto abortable = at<7>(args).getBool();
+        const auto enableEventLoop = at<3>(args).getBool();
+        const auto enableLocking = at<4>(args).getBool();
+        const auto enableNetworking = at<5>(args).getBool();
+        const auto abortable = at<6>(args).getBool();
         const auto runtimeManager = sourceProxy->getRuntimeManager();
 
         return createWorkletRuntime(
