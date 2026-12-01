@@ -11,7 +11,6 @@
 #include <worklets/SharedItems/Serializable/SerializableError.h>
 #include <worklets/SharedItems/Serializable/SerializableHostFunction.h>
 #include <worklets/SharedItems/Serializable/SerializableHostObject.h>
-#include <worklets/SharedItems/Serializable/SerializableImport.h>
 #include <worklets/SharedItems/Serializable/SerializableMap.h>
 #include <worklets/SharedItems/Serializable/SerializableObject.h>
 #include <worklets/SharedItems/Serializable/SerializableRegExp.h>
@@ -427,11 +426,6 @@ jsi::Object JSIWorkletsModuleProxy::toOptimizedObject(jsi::Runtime &rt) const {
   jsi_utils::addMethod<1>(
       rt, obj, "createSerializableBoolean", [](jsi::Runtime &rt, const jsi::Value &, const jsi::Value(&args)[1]) {
         return makeSerializableBoolean(rt, at<0>(args).asBool());
-      });
-
-  jsi_utils::addMethod<2>(
-      rt, obj, "createSerializableImport", [](jsi::Runtime &rt, const jsi::Value &, const jsi::Value(&args)[2]) {
-        return makeSerializableImport(rt, at<0>(args).asNumber(), at<1>(args).asString(rt));
       });
 
   jsi_utils::addMethod<0>(

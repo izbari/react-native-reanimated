@@ -11,11 +11,6 @@ import type { WorkletRuntime } from '../types';
 export interface WorkletsModuleProxy {
   propagateModuleUpdate?(code: string, sourceURL: string): void;
 
-  createSerializableImport<TValue>(
-    source: string,
-    imported: string
-  ): SerializableRef<TValue>;
-
   createSerializableString(str: string): SerializableRef<string>;
 
   createSerializableNumber(num: number): SerializableRef<number>;
