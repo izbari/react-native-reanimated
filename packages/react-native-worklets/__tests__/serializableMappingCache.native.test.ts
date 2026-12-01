@@ -17,7 +17,6 @@ const CONTAINER_FACTORIES: Record<string, (...args: unknown[]) => unknown[]> = {
   createSerializableArray: (elements) => elements as unknown[],
   createSerializableObject: (props) => Object.values(props as object),
   createSerializableWorklet: (props) => Object.values(props as object),
-  createSerializableTurboModuleLike: (props) => Object.values(props as object),
   createSerializableMap: (keys, values) => [
     ...(keys as unknown[]),
     ...(values as unknown[]),
@@ -203,7 +202,6 @@ class Box {
 
 /** Host objects answer `true` to every `in` check. */
 const hostObject = () => new Proxy({}, { has: () => true });
-const turboModuleProto = hostObject();
 
 interface Graph {
   root: unknown;
@@ -287,7 +285,6 @@ function buildGraph(next: () => number, h: Harness): Graph {
         'worklet',
         'map',
         'set',
-        'turboModuleLike',
         'custom',
       ] as const)
     ) {
@@ -323,9 +320,6 @@ function buildGraph(next: () => number, h: Harness): Graph {
       case 'set':
         value = new Set(children());
         cached.push(value as object);
-        break;
-      case 'turboModuleLike':
-        value = Object.assign(Object.create(turboModuleProto), record());
         break;
       case 'custom':
         value = new Box(node(depth + 1));
@@ -769,16 +763,6 @@ describe('serializableMappingCache and clones that hold a JS function', () => {
         },
       ],
       [
-        'a library entry for a turbo-module-like clone',
-        (h) => {
-          const key = {};
-          const turboModule = Object.create(turboModuleProto);
-          turboModule.callback = () => 0;
-          h.cache.set(key, h.createSerializable(turboModule));
-          return key;
-        },
-      ],
-      [
         'a library entry for a custom clone',
         (h) => {
           h.registry.push({
@@ -903,22 +887,6 @@ describe('serializableMappingCache and clones that hold a JS function', () => {
 
       expect(isMarker(h.cache.get(map))).toBe(true);
       expect(isMarker(h.cache.get(set))).toBe(true);
-    });
-
-    test('a turbo-module-like makes its parent weak exactly when it holds a JS function', () => {
-      const h = setup();
-      const bearing = Object.create(turboModuleProto);
-      bearing.callback = () => 0;
-      const plain = Object.create(turboModuleProto);
-      plain.n = 1;
-      const withFunction = { module: bearing };
-      const withoutFunction = { module: plain };
-
-      h.createSerializable(withFunction);
-      h.createSerializable(withoutFunction);
-
-      expect(isMarker(h.cache.get(withFunction))).toBe(true);
-      expect(isMarker(h.cache.get(withoutFunction))).toBe(false);
     });
 
     test('a custom serializable counts its packed data, not what `determine` or `pack` serialize on their own', () => {

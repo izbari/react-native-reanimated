@@ -18,7 +18,6 @@
 #include <worklets/SharedItems/Serializable/SerializableScalar.h>
 #include <worklets/SharedItems/Serializable/SerializableSet.h>
 #include <worklets/SharedItems/Serializable/SerializableString.h>
-#include <worklets/SharedItems/Serializable/SerializableTurboModuleLike.h>
 #include <worklets/SharedItems/Serializable/SerializableWorklet.h>
 #include <worklets/SharedItems/Shareable.h>
 #include <worklets/SharedItems/Synchronizable.h>
@@ -478,14 +477,6 @@ jsi::Object JSIWorkletsModuleProxy::toOptimizedObject(jsi::Runtime &rt) const {
         }
         return makeSerializableRemoteFunction(
             rt, name, fun, hostIdentity, hostIdentity.isRNRuntime() ? jsScheduler : nullptr);
-      });
-
-  jsi_utils::addMethod<2>(
-      rt,
-      obj,
-      "createSerializableTurboModuleLike",
-      [](jsi::Runtime &rt, const jsi::Value &, const jsi::Value(&args)[2]) {
-        return makeSerializableTurboModuleLike(rt, at<0>(args).asObject(rt), at<1>(args).asObject(rt).asHostObject(rt));
       });
 
   jsi_utils::addMethod<3>(
