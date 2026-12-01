@@ -10,7 +10,7 @@ import { forwardModuleUpdatesToWorkletRuntimes } from '../bundleMode/moduleUpdat
 import { registerReportFatalRemoteError } from '../debug/errors';
 import { installCustomSerializableUnpacker } from '../memory/customSerializableUnpacker';
 import { installRemoteFunctionUnpacker } from '../memory/remoteFunctionUnpacker';
-import { makeShareableCloneOnUIRecursive } from '../memory/serializable';
+import { createFlatSerializable } from '../memory/serializable';
 import { installShareableGuestUnpacker } from '../memory/shareableGuestUnpacker';
 import { installShareableHostUnpacker } from '../memory/shareableHostUnpacker';
 import { installSynchronizableUnpacker } from '../memory/synchronizableUnpacker';
@@ -106,7 +106,7 @@ export function setupConsoleForwarding(boundCapturableConsole: typeof console) {
 
 export function setupSerializer() {
   'worklet';
-  globalThis.__serializer = makeShareableCloneOnUIRecursive;
+  globalThis.__serializer = createFlatSerializable;
 }
 
 let initialized = false;

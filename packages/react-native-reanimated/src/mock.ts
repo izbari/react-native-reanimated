@@ -447,7 +447,6 @@ const core = {
   createCSSAnimatedComponent: ID,
   createWorkletRuntime: NOOP,
   enableLayoutAnimations: NOOP,
-  executeOnUIRuntimeSync: ID,
   getDynamicFeatureFlag: () => false,
   getStaticFeatureFlag: () => false,
   getViewProp: () => Promise.resolve(undefined),
@@ -455,12 +454,8 @@ const core = {
   isReanimated3: () => false,
   isWorkletFunction,
   makeMutable: createMockSharedValue,
-  makeShareableCloneRecursive: ID,
   NativeEventsManager: NativeEventsManagerMock,
   ReanimatedLogLevel,
-  runOnJS: ID,
-  runOnRuntime: NOOP,
-  runOnUI: ID,
   setDynamicFeatureFlag: NOOP,
 };
 

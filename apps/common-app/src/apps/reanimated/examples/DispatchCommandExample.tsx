@@ -4,7 +4,7 @@ import Animated, {
   dispatchCommand,
   useAnimatedRef,
 } from 'react-native-reanimated';
-import { scheduleOnUI } from 'react-native-worklets';
+import { isWorkletRuntime, scheduleOnUI } from 'react-native-worklets';
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 
@@ -12,25 +12,25 @@ export default function DispatchCommandExample() {
   const aref = useAnimatedRef<TextInput>();
 
   const focusFromJS = () => {
-    console.log(_WORKLET);
+    console.log(isWorkletRuntime());
     aref.current?.focus();
   };
 
   const blurFromJS = () => {
-    console.log(_WORKLET);
+    console.log(isWorkletRuntime());
     aref.current?.blur();
   };
 
   const focusFromUI = () => {
     scheduleOnUI(() => {
-      console.log(_WORKLET);
+      console.log(isWorkletRuntime());
       dispatchCommand(aref, 'focus');
     });
   };
 
   const blurFromUI = () => {
     scheduleOnUI(() => {
-      console.log(_WORKLET);
+      console.log(isWorkletRuntime());
       dispatchCommand(aref, 'blur');
     });
   };

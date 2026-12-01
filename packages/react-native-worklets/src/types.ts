@@ -6,15 +6,6 @@ import type { RuntimeKind } from './runtimeKind';
 /** Public globals to be exposed to the user. */
 declare global {
   /**
-   * @deprecated Use {@link __RUNTIME_KIND} instead.
-   *
-   *   This global variable is a diagnostic/development tool.
-   *
-   *   It's `true` on Worklet Runtimes and `false` on React Native Runtime.
-   */
-  var _WORKLET: boolean | undefined;
-
-  /**
    * This ArrayBuffer contains the memory address of `jsi::Runtime` which is the
    * Reanimated UI runtime.
    */
@@ -148,33 +139,14 @@ export type WorkletRuntimeConfig = WorkletRuntimeConfigBase &
          */
         enableLocking: false;
       }
-  ) &
-  (
-    | {
-        /**
-         * The queue used for scheduling worklets on this runtime.
-         *
-         * - `'default'` (the default): use the built-in queue implementation.
-         * - An object implementing the C++ `AsyncQueue` interface from
-         *   `<worklets/RunLoop/AsyncQueue.h>`: use the provided custom queue.
-         * - `null`: do not attach any queue to the runtime.
-         */
-        queue?: 'default' | object | null;
-        useDefaultQueue?: never;
-        customQueue?: never;
-      }
-    | {
-        queue?: never;
-        /** @deprecated Use {@link queue} instead. */
-        useDefaultQueue?: true;
-        /** @deprecated Use {@link queue} instead. */
-        customQueue?: never;
-      }
-    | {
-        queue?: never;
-        /** @deprecated Use {@link queue} instead. */
-        useDefaultQueue: false;
-        /** @deprecated Use {@link queue} instead. */
-        customQueue?: object;
-      }
-  );
+  ) & {
+    /**
+     * The queue used for scheduling worklets on this runtime.
+     *
+     * - `'default'` (the default): use the built-in queue implementation.
+     * - An object implementing the C++ `AsyncQueue` interface from
+     *   `<worklets/RunLoop/AsyncQueue.h>`: use the provided custom queue.
+     * - `null`: do not attach any queue to the runtime.
+     */
+    queue?: 'default' | object | null;
+  };

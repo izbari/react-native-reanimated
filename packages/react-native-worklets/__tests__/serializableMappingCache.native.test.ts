@@ -56,7 +56,6 @@ interface Harness {
   collect(ref: FakeRef): void;
   createSerializable(value: unknown, shouldPersistRemote?: boolean): FakeRef;
   createSerializableWorklet(value: unknown): FakeRef;
-  makeShareable(value: object): object;
   /** Stack details registered for each worklet hash, in call order. */
   cache: {
     get(key: object): unknown;
@@ -149,7 +148,6 @@ function setup(weakRef: 'fake' | 'real' | 'none' = 'fake'): Harness {
       collect: (ref) => collected.add(ref),
       createSerializable: serializable.createSerializable,
       createSerializableWorklet: serializable.createSerializableWorklet,
-      makeShareable: serializable.makeShareable,
       cache: serializableMappingCache,
       registry,
     };
@@ -810,14 +808,6 @@ describe('serializableMappingCache and clones that hold a JS function', () => {
         },
       ],
       ['a remote function', () => remoteFunction()],
-      [
-        'a value passed to makeShareable',
-        (h) => {
-          const value = { callback: () => 0 };
-          h.makeShareable(value);
-          return value;
-        },
-      ],
     ])('%s that holds a JS function makes its parents weak', (_, make) => {
       const h = setup();
       const child = make(h);
